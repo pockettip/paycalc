@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     PayCalc — Salary ↔ Hourly Calculator with Overtime & Paid-Leave Adjustments
+     Single-file static utility. No external fonts, CDNs or trackers.
+     Built as webtool #2 for the pockettip brand (English-market utility).
+     ============================================================ -->
+
+<title>Salary to Hourly Calculator — Pay &amp; Overtime | PayCalc</title>
+<meta name="description" content="Convert salary to an hourly rate and back. Enter annual, monthly, biweekly, weekly, daily or hourly pay, add overtime and paid leave. Free, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+
+<!-- SEO / social: URLs set for GitHub Pages deploy at https://pockettip.github.io/paycalc/ -->
+<link rel="canonical" href="https://pockettip.github.io/paycalc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PayCalc">
+<meta property="og:title" content="PayCalc — Salary to Hourly Calculator &amp; Overtime Pay Tool">
+<meta property="og:description" content="Type your pay into any box — annual, monthly, biweekly, weekly, daily or hourly — and the other five update instantly. Add overtime and see your true hourly rate.">
+<meta property="og:url" content="https://pockettip.github.io/paycalc/">
+<meta property="og:image" content="https://pockettip.github.io/paycalc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PayCalc — salary to hourly calculator with overtime and paid-leave adjustments">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PayCalc — Salary to Hourly Calculator &amp; Overtime Pay Tool">
+<meta name="twitter:description" content="Type your pay into any box — annual, monthly, biweekly, weekly, daily or hourly — and the other five update instantly.">
+<meta name="twitter:image" content="https://pockettip.github.io/paycalc/og-image.png">
+<meta name="twitter:image:alt" content="PayCalc — salary to hourly calculator">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M15 23h32' fill='none' stroke='%2334d399' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M39 15l8 8-8 8' fill='none' stroke='%2334d399' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M49 41H17' fill='none' stroke='%23818cf8' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M25 33l-8 8 8 8' fill='none' stroke='%23818cf8' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- ADSENSE: after approval, paste your AdSense loader script here (remove the comment markers):
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PayCalc",
+      "url": "https://pockettip.github.io/paycalc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Works in any modern browser with JavaScript enabled",
+      "description": "Free salary to hourly calculator that converts between annual, monthly, biweekly, weekly, daily and hourly pay, with an overtime pay calculator and a paid-leave adjusted effective hourly rate.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Two-way conversion between annual, monthly, biweekly, weekly, daily and hourly pay",
+        "Overtime pay calculator with 1.5x and 2.0x multipliers",
+        "Effective hourly rate that excludes paid vacation and public holidays",
+        "Base pay vs overtime share bar and annual hours summary",
+        "Supports USD, GBP, EUR and KRW",
+        "Saves settings in the browser with localStorage"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert my annual salary to an hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide your annual salary by the number of hours you work in a year. At 40 hours a week and 52 weeks a year that is 2,080 hours, so a $52,000 salary equals $25.00 an hour and a $100,000 salary equals $48.08 an hour. PayCalc does this automatically: type a number into any of the six boxes and the other five update instantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are monthly, biweekly, weekly and daily pay calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly pay is your annual salary divided by 12. Weekly pay is your annual salary divided by your working weeks per year (52 by default), biweekly pay is two weeks of pay, and daily pay is weekly pay divided by 5 working days. At $52,000 a year and 52 working weeks, that is $4,333.33 a month, $2,000.00 biweekly, $1,000.00 a week and $200.00 a day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the effective hourly rate when paid leave and holidays are excluded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The regular hourly rate divides your salary by all paid hours: 40 hours × 52 weeks = 2,080 hours. Turn on the paid leave toggle and PayCalc subtracts your vacation and holiday days (5 working days a week), then divides the same salary by the hours you actually work. With 15 vacation days and 10 public holidays off, a $52,000 salary covers 235 working days (1,880 hours), which works out to an effective $27.66 an hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the overtime calculator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the extra hours you work each week and pick a multiplier of 1.5× or 2.0×. PayCalc multiplies your regular hourly rate by the multiplier to get the overtime rate, then adds the extra pay to your weekly, monthly and yearly totals. With a $25.00 regular rate, 5 overtime hours a week at 1.5× add $187.50 a week, $812.50 a month and $9,750.00 a year; at 2.0× they add $250.00 a week, $1,083.33 a month and $13,000.00 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does overtime use the effective hourly rate or the regular hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Overtime is always based on your regular hourly rate — your annual salary divided by paid hours per year (2,080 hours at 40 hours a week for 52 weeks). The effective hourly rate only spreads the same salary over fewer worked hours, so using it as the overtime base would count your paid leave twice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which currencies are supported, and does switching convert the amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose US dollars ($), British pounds (£), euros (€) or Korean won (₩). Switching currency converts the amount at indicative exchange rates (1 USD ≈ £0.79 · €0.92 · ₩1,380) so the number stays realistic, and the presets change to match the currency. Edit any box to match your actual pay; the rates are estimates, not live market quotes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything stays in your browser. Your pay, work schedule, overtime settings and currency are saved in localStorage on this device so they are still there when you come back, and nothing is uploaded. Use the Reset button or clear this site's data in your browser settings to erase the saved values."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --faint:#94a3b8;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --emerald:#059669;
+  --emerald-dark:#047857;
+  --emerald-soft:#ecfdf5;
+  --emerald-line:#a7f3d0;
+  --indigo:#4f46e5;
+  --indigo-dark:#4338ca;
+  --indigo-soft:#eef2ff;
+  --indigo-line:#c7d2fe;
+  --danger:#dc2626;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", "Noto Sans", sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--indigo-dark)}
+::selection{background:#c7d2fe;color:#1e1b4b}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none}
+.skip-link:focus{left:12px}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 24px}}
+
+/* ---------- Header ---------- */
+.site-header{background:#fff;border-top:3px solid var(--emerald);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.brand .logo{width:30px;height:30px;flex:0 0 auto}
+.brand-sub{font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:0;padding-left:10px;border-left:1px solid var(--line);line-height:1.2}
+.header-nav{display:flex;align-items:center;gap:18px;font-size:.88rem;font-weight:600}
+.header-nav a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.header-nav a:hover{color:var(--indigo-dark)}
+@media (max-width:560px){.brand-sub{display:none}.header-nav{gap:14px}}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 20px;max-width:800px}
+.hero h1{font-size:clamp(1.85rem,5vw,2.7rem);font-weight:800;letter-spacing:-.035em;margin:0 0 12px}
+.hero h1 .hl{color:var(--emerald-dark)}
+.hero .lede{font-size:1.05rem;color:var(--ink-2);max-width:660px;line-height:1.6}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;padding:0;font-size:.85rem;color:var(--muted);font-weight:500}
+.trust li{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:15px;height:15px;color:var(--emerald);flex:0 0 auto}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:12px}
+@media (min-width:960px){
+  .layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px}
+}
+@media (min-width:960px) and (min-height:900px){
+  .dashboard{position:sticky;top:16px}
+}
+
+/* ---------- Panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px;min-width:0}
+@media (min-width:720px){.panel{padding:22px}}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{font-size:1.12rem;margin:0;font-weight:700}
+
+.section-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}
+.section-label:first-of-type{margin-top:0}
+.section-label h3{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+.count{font-size:.78rem;color:var(--muted);font-weight:500}
+.text-btn{border:0;background:none;padding:2px 6px;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;border-radius:6px}
+.text-btn:hover{color:var(--indigo-dark);background:var(--indigo-soft)}
+.text-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+
+.divider{height:1px;background:var(--line);margin:18px 0 0}
+
+/* ---------- Segmented controls ---------- */
+.seg{display:inline-flex;align-items:center;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:6px 9px;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.14), 0 0 0 1px rgba(15,23,42,.04)}
+.seg button:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.currency-seg button{font-size:.92rem;padding:6px 10px;min-width:36px}
+
+/* ---------- Presets ---------- */
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px 7px 9px;font-size:.87rem;font-weight:600;cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.preset:hover{border-color:var(--faint);background:#f8fafc}
+.preset:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.preset .preset-ic{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;border-radius:50%;background:#f1f5f9;color:#475569;flex:0 0 auto}
+.preset .preset-ic svg{width:11px;height:11px}
+.preset.is-active{border-color:var(--emerald-line);background:var(--emerald-soft);color:#065f46}
+.preset.is-active .preset-ic{background:var(--emerald);color:#fff}
+.preset.is-active:hover{background:#d1fae5;border-color:#6ee7b7}
+
+/* ---------- Pay fields ---------- */
+.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.pay-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pay-field{min-width:0}
+.pay-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.8rem;font-weight:700;color:var(--ink-2);margin:0 0 5px 2px;line-height:1.25}
+.pay-label .label-main{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.pay-label .anchor-dot{display:none;width:7px;height:7px;border-radius:50%;background:var(--emerald);flex:0 0 auto}
+.pay-field.is-anchor .anchor-dot{display:inline-block}
+.pay-field.is-anchor .pay-label{color:var(--ink)}
+.pay-label .unit{font-weight:500;color:var(--muted);font-size:.72rem;white-space:nowrap}
+.pay-wrap{
+  display:flex;align-items:center;background:#fff;
+  border:1px solid var(--line-strong);border-radius:12px;padding:0 10px;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.pay-wrap:hover{border-color:var(--faint)}
+.pay-wrap .cur{color:var(--muted);font-size:.9rem;font-weight:700;flex:0 0 auto;line-height:1}
+.pay-input{
+  border:0;outline:none;background:transparent;width:100%;min-width:0;
+  padding:10px 0 10px 5px;font-size:1rem;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.pay-field.is-anchor .pay-wrap{border-color:var(--emerald);background:var(--emerald-soft);box-shadow:0 0 0 1px var(--emerald-line)}
+.pay-wrap:focus-within{border-color:var(--indigo);background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.pay-basis{font-size:.8rem;color:var(--muted);line-height:1.55;margin-top:10px}
+.pay-basis strong{color:var(--ink-2);font-weight:600}
+
+/* ---------- Settings ---------- */
+.setting-grid,.leave-grid,.ot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.leave-grid{margin-top:10px}
+.setting{min-width:0}
+.setting label,.setting-label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin-bottom:5px;line-height:1.3}
+.input{
+  width:100%;min-width:0;
+  background:#fff;border:1px solid var(--line-strong);border-radius:10px;
+  padding:9px 11px;font-size:.95rem;font-weight:600;color:var(--ink);outline:none;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .15s, box-shadow .15s;
+}
+.input::placeholder{color:var(--faint)}
+.input:hover{border-color:var(--faint)}
+.input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+
+.toggle-row{margin-top:12px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.switch{display:flex;align-items:flex-start;gap:10px;cursor:pointer;position:relative}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch-track{position:relative;flex:0 0 auto;width:40px;height:24px;border-radius:999px;background:#cbd5e1;transition:background .15s;margin-top:1px}
+.switch-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform .15s}
+.switch input:checked + .switch-track{background:var(--emerald)}
+.switch input:checked + .switch-track::after{transform:translateX(16px)}
+.switch input:focus-visible + .switch-track{outline:2px solid var(--indigo);outline-offset:2px}
+.switch-text{display:flex;flex-direction:column;gap:2px;font-size:.86rem;line-height:1.4;min-width:0}
+.switch-text strong{font-weight:600;color:var(--ink)}
+.switch-text small{color:var(--muted);font-size:.77rem;line-height:1.45}
+
+.schedule-note{font-size:.79rem;color:var(--muted);line-height:1.55;margin-top:10px}
+.schedule-note strong{color:var(--ink-2);font-weight:600}
+
+.ot-seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px;height:42px;align-items:stretch}
+.ot-seg button{flex:1 1 0;border:0;background:transparent;border-radius:8px;font-size:.9rem;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.2;transition:background .15s,color .15s}
+.ot-seg button:hover{color:var(--ink)}
+.ot-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.14), 0 0 0 1px rgba(15,23,42,.04)}
+.ot-seg button:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.ot-hint{font-size:.79rem;color:var(--muted);line-height:1.55;margin-top:10px}
+.ot-hint strong{color:var(--ink-2);font-weight:600}
+
+/* ---------- Dashboard ---------- */
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin-bottom:12px}
+.dashboard h2{font-size:1.12rem;margin:0;font-weight:700}
+.dash-badge{font-size:.75rem;font-weight:600;color:var(--ink-2);background:#f1f5f9;border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.total-block{padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.m-label{display:block;font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.m-value{display:block;font-size:clamp(2.2rem,7vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m-value.is-long{font-size:clamp(1.6rem,5.2vw,2.2rem)}
+.m-sub{display:block;margin-top:4px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.m-sub strong{color:var(--ink-2);font-weight:600}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat-label{display:block;font-size:.77rem;color:var(--muted);font-weight:600}
+.stat strong{display:block;font-size:clamp(1.02rem,4.4vw,1.2rem);font-weight:700;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat strong.is-long{font-size:clamp(.86rem,3.6vw,1.02rem)}
+.stat-note{display:block;font-size:.71rem;color:var(--muted);margin-top:2px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.ot-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ot-block h3,.breakdown h3{font-size:.98rem;font-weight:700;margin:0}
+.pill{font-size:.72rem;font-weight:700;color:var(--indigo-dark);background:var(--indigo-soft);border:1px solid var(--indigo-line);padding:2px 8px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.is-off{color:var(--muted);background:#f1f5f9;border-color:var(--line)}
+.ot-rate{font-size:.85rem;color:var(--muted);line-height:1.5;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.ot-rate strong{color:var(--indigo-dark);font-weight:700}
+.ot-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ot-stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.ot-stat span{display:block;font-size:.72rem;color:var(--muted);font-weight:600;line-height:1.3}
+.ot-stat strong{display:block;font-size:clamp(.86rem,3.5vw,1.02rem);font-weight:700;color:var(--indigo-dark);margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.01em}
+.ot-stat strong.is-long{font-size:clamp(.72rem,3vw,.86rem);letter-spacing:-.02em}
+.ot-empty{font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:8px}
+
+.breakdown{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.breakdown h3{margin:0 0 10px}
+.share-bar{display:block;width:100%;height:24px;margin:0;border-radius:999px;overflow:hidden;background:var(--line)}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.legend-item{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:8px;font-size:.85rem}
+.legend-dot{width:9px;height:9px;border-radius:50%}
+.legend-name{color:var(--ink-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend-pct{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.legend-amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.hours-box{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hours-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hours-label{font-size:.77rem;font-weight:600;color:var(--muted)}
+.hours-head strong{font-size:clamp(1.05rem,4.4vw,1.22rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours-detail{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:2px;font-variant-numeric:tabular-nums}
+.allin{font-size:.8rem;color:var(--ink-2);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);font-variant-numeric:tabular-nums}
+.allin strong{font-weight:700;color:var(--emerald-dark)}
+.fineprint{font-size:.72rem;color:var(--muted);line-height:1.45;margin-top:10px}
+
+/* ---------- FAQ ---------- */
+.faq{margin:36px auto 0;max-width:840px;scroll-margin-top:12px}
+.faq h2{font-size:1.4rem;font-weight:800;letter-spacing:-.025em;margin:0 0 4px}
+.faq-sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;font-weight:600;font-size:.96rem;color:var(--ink);line-height:1.4;border-radius:14px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .2s ease;margin-right:4px}
+.faq-item[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq-item summary:hover{color:var(--indigo-dark)}
+.faq-item summary:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
+.faq-item p{padding:0 16px 15px;color:var(--ink-2);font-size:.92rem;line-height:1.65;overflow-wrap:break-word}
+
+/* ---------- Footer ---------- */
+.site-footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
+.footer-inner{padding:22px 0 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.footer-inner strong{color:var(--ink-2)}
+.footer-note{max-width:600px;line-height:1.55}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600}
+.footer-links a{color:var(--ink-2);text-decoration:none;border-radius:6px}
+.footer-links a:hover{color:var(--indigo-dark);text-decoration:underline}
+
+/* ---------- Ad slots (hidden until you enable them) ---------- */
+.ad-slot{margin:26px auto 0;max-width:970px;min-height:90px;border-radius:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="PayCalc home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#0f172a"/>
+        <path d="M7.5 11.5h16" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M19.5 7.5l4 4-4 4" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24.5 20.5h-16" fill="none" stroke="#818cf8" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M12.5 16.5l-4 4 4 4" fill="none" stroke="#818cf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>PayCalc</span>
+      <span class="brand-sub">Salary to hourly calculator</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Salary to hourly, <span class="hl">in seconds</span>.</h1>
+      <p class="lede">Enter your pay in any box — annual, monthly, biweekly, weekly, daily or hourly — and the other five update as you type. Add overtime, adjust for paid leave, and see what an hour of your time is really worth.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>100% free</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>No account needed</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Your data never leaves this device</li>
+      </ul>
+    </section>
+
+    <noscript>
+      <p class="ot-hint" style="max-width:720px;margin:-6px 0 18px;font-size:.9rem">PayCalc needs JavaScript enabled to convert your pay as you type. The FAQ below explains how the calculator works.</p>
+    </noscript>
+
+    <div class="layout" id="calculator">
+
+      <!-- ================= INPUTS ================= -->
+      <section class="panel inputs" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <h2 id="inputs-title">Your pay</h2>
+          <div class="seg currency-seg" id="currency-seg" role="group" aria-label="Display currency">
+            <button type="button" data-currency="USD" aria-pressed="true" title="US Dollar (USD)" aria-label="US Dollar">$</button>
+            <button type="button" data-currency="GBP" aria-pressed="false" title="British Pound (GBP)" aria-label="British Pound">£</button>
+            <button type="button" data-currency="EUR" aria-pressed="false" title="Euro (EUR)" aria-label="Euro">€</button>
+            <button type="button" data-currency="KRW" aria-pressed="false" title="Korean Won (KRW)" aria-label="Korean Won">₩</button>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <h3 id="presets-title">Quick presets</h3>
+          <button type="button" class="text-btn" id="reset-btn" title="Reset all fields to the defaults">Reset</button>
+        </div>
+        <div class="presets" id="presets" role="group" aria-labelledby="presets-title"></div>
+
+        <div class="section-label">
+          <h3 id="pay-title">Pay — enter any box</h3>
+        </div>
+        <div class="pay-grid" id="pay-grid" role="group" aria-labelledby="pay-title">
+          <div class="pay-field" data-field="annual">
+            <label class="pay-label" for="f-annual"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Annual</span><span class="unit">/yr</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-annual" data-field="annual" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+          <div class="pay-field" data-field="monthly">
+            <label class="pay-label" for="f-monthly"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Monthly</span><span class="unit">/mo</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-monthly" data-field="monthly" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+          <div class="pay-field" data-field="biweekly">
+            <label class="pay-label" for="f-biweekly"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Biweekly</span><span class="unit">/2 wk</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-biweekly" data-field="biweekly" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+          <div class="pay-field" data-field="weekly">
+            <label class="pay-label" for="f-weekly"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Weekly</span><span class="unit">/wk</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-weekly" data-field="weekly" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+          <div class="pay-field" data-field="daily">
+            <label class="pay-label" for="f-daily"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Daily</span><span class="unit">/day</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-daily" data-field="daily" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+          <div class="pay-field" data-field="hourly">
+            <label class="pay-label" for="f-hourly"><span class="label-main"><span class="anchor-dot" aria-hidden="true"></span>Hourly</span><span class="unit" id="unit-hourly">/hr</span></label>
+            <div class="pay-wrap"><span class="cur" data-cur-symbol>$</span><input class="pay-input" id="f-hourly" data-field="hourly" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0"></div>
+          </div>
+        </div>
+        <p class="pay-basis" id="pay-basis">Starting point: <strong>Annual</strong> (dotted box). Hourly uses 2,080 paid hours per year (40 h/wk × 52 weeks).</p>
+
+        <div class="divider"></div>
+
+        <div class="section-label">
+          <h3 id="schedule-title">Work schedule</h3>
+        </div>
+        <div class="setting-grid">
+          <div class="setting">
+            <label for="s-hpw">Hours per week</label>
+            <input class="input" id="s-hpw" type="text" inputmode="decimal" autocomplete="off" value="40">
+          </div>
+          <div class="setting">
+            <label for="s-wpy">Weeks per year</label>
+            <input class="input" id="s-wpy" type="text" inputmode="numeric" autocomplete="off" value="52">
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch" for="s-exclude">
+            <input type="checkbox" id="s-exclude">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">
+              <strong>Exclude paid leave &amp; public holidays</strong>
+              <small>Divide the same salary by the hours you actually work to get the effective hourly rate.</small>
+            </span>
+          </label>
+        </div>
+        <div class="leave-grid" id="leave-grid" hidden>
+          <div class="setting">
+            <label for="s-vacation">Paid vacation days / yr</label>
+            <input class="input" id="s-vacation" type="text" inputmode="numeric" autocomplete="off" value="15">
+          </div>
+          <div class="setting">
+            <label for="s-holidays">Public holidays / yr</label>
+            <input class="input" id="s-holidays" type="text" inputmode="numeric" autocomplete="off" value="10">
+          </div>
+        </div>
+        <p class="schedule-note" id="schedule-note">Paid hours: 2,080 h a year (52 weeks × 5 working days = 260 working days).</p>
+
+        <div class="divider"></div>
+
+        <div class="section-label">
+          <h3 id="overtime-title">Overtime</h3>
+          <span class="count">optional</span>
+        </div>
+        <div class="ot-grid">
+          <div class="setting">
+            <label for="s-othours">Extra hours per week</label>
+            <input class="input" id="s-othours" type="text" inputmode="decimal" autocomplete="off" value="0">
+          </div>
+          <div class="setting">
+            <span class="setting-label" id="ot-mult-label">Pay multiplier</span>
+            <div class="ot-seg seg" id="ot-seg" role="group" aria-labelledby="ot-mult-label">
+              <button type="button" data-mult="1.5" aria-pressed="true">1.5×</button>
+              <button type="button" data-mult="2" aria-pressed="false">2.0×</button>
+            </div>
+          </div>
+        </div>
+        <p class="ot-hint">Overtime is paid on your <strong>regular hourly rate</strong> (annual salary ÷ paid hours) and added to your weekly, monthly and yearly totals in the summary.</p>
+      </section>
+
+      <!-- ================= DASHBOARD ================= -->
+      <aside class="panel dashboard" id="summary" aria-labelledby="summary-title">
+        <div class="dash-head">
+          <h2 id="summary-title">Pay summary</h2>
+          <span class="dash-badge" id="dash-badge">USD · 2,080 h/yr</span>
+        </div>
+
+        <div class="total-block">
+          <span class="m-label" id="total-annual-label">Total annual pay</span>
+          <span class="m-value" id="total-annual" aria-labelledby="total-annual-label">$50,000.00</span>
+          <span class="m-sub" id="total-annual-sub">Base $50,000.00 + overtime $0.00</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">Regular hourly</span>
+            <strong id="stat-regular">$24.04</strong>
+            <span class="stat-note" id="stat-regular-note">annual ÷ 2,080 paid h</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label" id="stat-effective-label">Effective hourly</span>
+            <strong id="stat-effective">$24.04</strong>
+            <span class="stat-note" id="stat-effective-note">annual ÷ 2,080 h worked</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total monthly</span>
+            <strong id="stat-monthly">$4,166.67</strong>
+            <span class="stat-note" id="stat-monthly-note">incl. $0.00 overtime</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total weekly</span>
+            <strong id="stat-weekly">$961.54</strong>
+            <span class="stat-note" id="stat-weekly-note">incl. $0.00 overtime</span>
+          </div>
+        </div>
+
+        <div class="ot-block">
+          <div class="block-head">
+            <h3>Overtime</h3>
+            <span class="pill is-off" id="ot-pill">No overtime</span>
+          </div>
+          <p class="ot-rate" id="ot-rate">Regular $24.04 × 1.5 = <strong>$36.06/hr</strong></p>
+          <div class="ot-grid-3" id="ot-amounts" hidden>
+            <div class="ot-stat"><span>Extra per week</span><strong id="ot-weekly">$0.00</strong></div>
+            <div class="ot-stat"><span>Extra per month</span><strong id="ot-monthly">$0.00</strong></div>
+            <div class="ot-stat"><span>Extra per year</span><strong id="ot-annual">$0.00</strong></div>
+          </div>
+          <p class="ot-empty" id="ot-empty">Add extra hours per week above to see the overtime pay.</p>
+        </div>
+
+        <div class="breakdown">
+          <h3 id="chart-title">Base pay vs overtime</h3>
+          <svg class="share-bar" id="share-bar" viewBox="0 0 480 24" preserveAspectRatio="none" role="img" aria-labelledby="chart-title" aria-label="Base pay 100% of total annual pay">
+            <rect id="bar-base" x="0" y="0" width="480" height="24" fill="#059669"/>
+            <rect id="bar-ot" x="480" y="0" width="0" height="24" fill="#4f46e5"/>
+          </svg>
+          <ul class="legend">
+            <li class="legend-item">
+              <span class="legend-dot" style="background:#059669"></span>
+              <span class="legend-name">Base pay</span>
+              <span class="legend-pct" id="legend-base-pct">100%</span>
+              <span class="legend-amt" id="legend-base-amt">$50,000.00</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-dot" style="background:#4f46e5"></span>
+              <span class="legend-name">Overtime</span>
+              <span class="legend-pct" id="legend-ot-pct">0%</span>
+              <span class="legend-amt" id="legend-ot-amt">$0.00</span>
+            </li>
+          </ul>
+          <div class="hours-box">
+            <div class="hours-head">
+              <span class="hours-label">Annual hours</span>
+              <strong id="hours-total">2,080 h</strong>
+            </div>
+            <p class="hours-detail" id="hours-detail">2,080 regular hours + 0 overtime hours</p>
+            <p class="allin" id="allin-hourly">All-in hourly (total pay ÷ total hours worked): <strong>$24.04</strong></p>
+          </div>
+          <p class="fineprint">Estimates based on the numbers you enter. Daily pay assumes a 5-day week; overtime is paid on the regular hourly rate.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============================================================
+         ADSENSE SLOT — after calculator (responsive / leaderboard)
+         Ads are disabled by default. After AdSense approval:
+           1) Add your AdSense loader script once in <head> (see comment there).
+           2) Remove the "hidden" attribute from this div.
+           3) Uncomment the <ins> tag and replace data-ad-client / data-ad-slot.
+         ============================================================ -->
+    <div class="ad-slot" id="ad-after-calculator" hidden>
+      <!--
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p class="faq-sub">How PayCalc converts your pay, handles overtime and paid leave, and what happens to your data.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I convert my annual salary to an hourly rate?</summary>
+          <p>Divide your annual salary by the number of hours you work in a year. At 40 hours a week and 52 weeks a year that is 2,080 hours, so a $52,000 salary equals $25.00 an hour and a $100,000 salary equals $48.08 an hour. PayCalc does this automatically: type a number into any of the six boxes and the other five update instantly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are monthly, biweekly, weekly and daily pay calculated?</summary>
+          <p>Monthly pay is your annual salary divided by 12. Weekly pay is your annual salary divided by your working weeks per year (52 by default), biweekly pay is two weeks of pay, and daily pay is weekly pay divided by 5 working days. At $52,000 a year and 52 working weeks, that is $4,333.33 a month, $2,000.00 biweekly, $1,000.00 a week and $200.00 a day.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the effective hourly rate when paid leave and holidays are excluded?</summary>
+          <p>The regular hourly rate divides your salary by all paid hours: 40 hours × 52 weeks = 2,080 hours. Turn on the paid leave toggle and PayCalc subtracts your vacation and holiday days (5 working days a week), then divides the same salary by the hours you actually work. With 15 vacation days and 10 public holidays off, a $52,000 salary covers 235 working days (1,880 hours), which works out to an effective $27.66 an hour.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does the overtime calculator work?</summary>
+          <p>Enter the extra hours you work each week and pick a multiplier of 1.5× or 2.0×. PayCalc multiplies your regular hourly rate by the multiplier to get the overtime rate, then adds the extra pay to your weekly, monthly and yearly totals. With a $25.00 regular rate, 5 overtime hours a week at 1.5× add $187.50 a week, $812.50 a month and $9,750.00 a year; at 2.0× they add $250.00 a week, $1,083.33 a month and $13,000.00 a year.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does overtime use the effective hourly rate or the regular hourly rate?</summary>
+          <p>Overtime is always based on your regular hourly rate — your annual salary divided by paid hours per year (2,080 hours at 40 hours a week for 52 weeks). The effective hourly rate only spreads the same salary over fewer worked hours, so using it as the overtime base would count your paid leave twice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which currencies are supported, and does switching convert the amount?</summary>
+          <p>Choose US dollars ($), British pounds (£), euros (€) or Korean won (₩). Switching currency converts the amount at indicative exchange rates (1 USD ≈ £0.79 · €0.92 · ₩1,380) so the number stays realistic, and the presets change to match the currency. Edit any box to match your actual pay; the rates are estimates, not live market quotes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data saved anywhere?</summary>
+          <p>Everything stays in your browser. Your pay, work schedule, overtime settings and currency are saved in localStorage on this device so they are still there when you come back, and nothing is uploaded. Use the Reset button or clear this site's data in your browser settings to erase the saved values.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ADSENSE SLOT — before footer (display / in-article)
+         Same 3 steps as the slot above. Keep hidden until ads are approved.
+         ============================================================ -->
+    <div class="ad-slot" id="ad-before-footer" hidden>
+      <!--
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-note"><strong>PayCalc</strong> — free salary to hourly calculator. Runs entirely in your browser; no account and no tracking.</p>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+    <p>For estimates only, not tax or financial advice. © 2026 PayCalc</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- Config ---------------- */
+
+  // Indicative conversion rates, priced in USD (1 USD = ...). Update if needed.
+  var RATES = { USD: 1, GBP: 0.79, EUR: 0.92, KRW: 1380 };
+  var CURRENCIES = {
+    USD: { symbol: '$', label: 'US Dollar', decimals: 2 },
+    GBP: { symbol: '£', label: 'British Pound', decimals: 2 },
+    EUR: { symbol: '€', label: 'Euro', decimals: 2 },
+    KRW: { symbol: '₩', label: 'Korean Won', decimals: 0 }
+  };
+
+  var FIELDS = ['annual', 'monthly', 'biweekly', 'weekly', 'daily', 'hourly'];
+  var FIELD_LABELS = { annual: 'Annual', monthly: 'Monthly', biweekly: 'Biweekly', weekly: 'Weekly', daily: 'Daily', hourly: 'Hourly' };
+  var STORAGE_KEY = 'paycalc.v1';
+
+  var DEFAULTS = {
+    anchor: 'annual',
+    value: 50000,
+    currency: 'USD',
+    hoursPerWeek: 40,
+    weeksPerYear: 52,
+    excludeLeave: false,
+    vacationDays: 15,
+    holidays: 10,
+    otHours: 0,
+    otMult: 1.5
+  };
+
+  var LIMITS = {
+    value: [0, 1e12],
+    hoursPerWeek: [1, 168],
+    weeksPerYear: [1, 52],
+    vacationDays: [0, 260],
+    holidays: [0, 260],
+    otHours: [0, 168]
+  };
+
+  // Quick presets per currency. Annual amounts are yearly pay; hourly amounts are per hour.
+  var PRESETS = {
+    USD: [
+      { kind: 'annual', amount: 50000,   label: '$50k' },
+      { kind: 'annual', amount: 75000,   label: '$75k' },
+      { kind: 'annual', amount: 100000,  label: '$100k' },
+      { kind: 'hourly', amount: 15,      label: '$15/hr' },
+      { kind: 'hourly', amount: 25,      label: '$25/hr' }
+    ],
+    GBP: [
+      { kind: 'annual', amount: 50000,   label: '£50k' },
+      { kind: 'annual', amount: 75000,   label: '£75k' },
+      { kind: 'annual', amount: 100000,  label: '£100k' },
+      { kind: 'hourly', amount: 15,      label: '£15/hr' },
+      { kind: 'hourly', amount: 25,      label: '£25/hr' }
+    ],
+    EUR: [
+      { kind: 'annual', amount: 50000,   label: '€50k' },
+      { kind: 'annual', amount: 75000,   label: '€75k' },
+      { kind: 'annual', amount: 100000,  label: '€100k' },
+      { kind: 'hourly', amount: 15,      label: '€15/hr' },
+      { kind: 'hourly', amount: 25,      label: '€25/hr' }
+    ],
+    KRW: [
+      { kind: 'annual', amount: 50000000,  label: '₩50M' },
+      { kind: 'annual', amount: 75000000,  label: '₩75M' },
+      { kind: 'annual', amount: 100000000, label: '₩100M' },
+      { kind: 'hourly', amount: 15000,     label: '₩15k/hr' },
+      { kind: 'hourly', amount: 25000,     label: '₩25k/hr' }
+    ]
+  };
+
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+  var ICON_COINS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8.5 14.5l3.5-4 2.8 2.4L18.5 9"/></svg>';
+  var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  /* ---------------- Elements ---------------- */
+
+  function $(sel){ return document.querySelector(sel); }
+  function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  var el = {
+    currencySeg: $('#currency-seg'),
+    presets: $('#presets'),
+    resetBtn: $('#reset-btn'),
+    payGrid: $('#pay-grid'),
+    payBasis: $('#pay-basis'),
+    unitHourly: $('#unit-hourly'),
+    hpw: $('#s-hpw'),
+    wpy: $('#s-wpy'),
+    exclude: $('#s-exclude'),
+    leaveGrid: $('#leave-grid'),
+    vacation: $('#s-vacation'),
+    holidays: $('#s-holidays'),
+    scheduleNote: $('#schedule-note'),
+    otHours: $('#s-othours'),
+    otSeg: $('#ot-seg'),
+    dashBadge: $('#dash-badge'),
+    totalAnnual: $('#total-annual'),
+    totalAnnualSub: $('#total-annual-sub'),
+    statRegular: $('#stat-regular'),
+    statRegularNote: $('#stat-regular-note'),
+    statEffective: $('#stat-effective'),
+    statEffectiveNote: $('#stat-effective-note'),
+    statMonthly: $('#stat-monthly'),
+    statMonthlyNote: $('#stat-monthly-note'),
+    statWeekly: $('#stat-weekly'),
+    statWeeklyNote: $('#stat-weekly-note'),
+    otPill: $('#ot-pill'),
+    otRate: $('#ot-rate'),
+    otAmounts: $('#ot-amounts'),
+    otWeekly: $('#ot-weekly'),
+    otMonthly: $('#ot-monthly'),
+    otAnnual: $('#ot-annual'),
+    otEmpty: $('#ot-empty'),
+    shareBar: $('#share-bar'),
+    barBase: $('#bar-base'),
+    barOt: $('#bar-ot'),
+    legendBasePct: $('#legend-base-pct'),
+    legendBaseAmt: $('#legend-base-amt'),
+    legendOtPct: $('#legend-ot-pct'),
+    legendOtAmt: $('#legend-ot-amt'),
+    hoursTotal: $('#hours-total'),
+    hoursDetail: $('#hours-detail'),
+    allinHourly: $('#allin-hourly')
+  };
+
+  var fieldInputs = {};
+  FIELDS.forEach(function(f){
+    fieldInputs[f] = document.querySelector('.pay-input[data-field="' + f + '"]');
+  });
+
+  /* ---------------- Helpers ---------------- */
+
+  function num(v, fallback){
+    var n = Number(v);
+    return isFinite(n) ? n : fallback;
+  }
+  function clamp(n, min, max){ return Math.min(max, Math.max(min, n)); }
+  function roundTo(n, d){
+    var p = Math.pow(10, d);
+    return Math.round(n * p) / p;
+  }
+  function parseNum(str){
+    if (typeof str !== 'string') return NaN;
+    var cleaned = str.replace(/[,\s]/g, '');
+    if (cleaned === '' || cleaned === '.' || cleaned === '-') return NaN;
+    var n = Number(cleaned);
+    return isFinite(n) ? n : NaN;
+  }
+  function sanitize(raw){
+    var r = (raw && typeof raw === 'object') ? raw : {};
+    var s = {};
+    s.currency = Object.prototype.hasOwnProperty.call(CURRENCIES, r.currency) ? r.currency : DEFAULTS.currency;
+    s.anchor = FIELDS.indexOf(r.anchor) !== -1 ? r.anchor : DEFAULTS.anchor;
+    s.value = clamp(num(r.value, DEFAULTS.value), LIMITS.value[0], LIMITS.value[1]);
+    s.hoursPerWeek = clamp(num(r.hoursPerWeek, DEFAULTS.hoursPerWeek), LIMITS.hoursPerWeek[0], LIMITS.hoursPerWeek[1]);
+    s.weeksPerYear = clamp(num(r.weeksPerYear, DEFAULTS.weeksPerYear), LIMITS.weeksPerYear[0], LIMITS.weeksPerYear[1]);
+    s.excludeLeave = !!r.excludeLeave;
+    s.vacationDays = clamp(num(r.vacationDays, DEFAULTS.vacationDays), LIMITS.vacationDays[0], LIMITS.vacationDays[1]);
+    s.holidays = clamp(num(r.holidays, DEFAULTS.holidays), LIMITS.holidays[0], LIMITS.holidays[1]);
+    s.otHours = clamp(num(r.otHours, DEFAULTS.otHours), LIMITS.otHours[0], LIMITS.otHours[1]);
+    s.otMult = num(r.otMult, DEFAULTS.otMult) === 2 ? 2 : 1.5;
+    return s;
+  }
+
+  var fmtCache = {};
+  function moneyFormatter(decimals){
+    if (!fmtCache[decimals]) {
+      fmtCache[decimals] = new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+    return fmtCache[decimals];
+  }
+  function fmtMoney(v, cur){
+    var c = CURRENCIES[cur];
+    var vv = isFinite(v) ? v : 0;
+    if (Math.abs(vv) < 0.005) vv = 0;
+    return c.symbol + moneyFormatter(c.decimals).format(vv);
+  }
+  function fmtInput(v, cur){
+    var d = CURRENCIES[cur].decimals;
+    if (!isFinite(v) || v < 0) return '';
+    if (d === 0) return String(Math.round(v));
+    var s = v.toFixed(2);
+    s = s.replace(/\.?0+$/, '');
+    return s === '' ? '0' : s;
+  }
+  function fmtQty(n){
+    var r = roundTo(n, 2);
+    return String(r);
+  }
+  var hourFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  function fmtH(n){
+    if (!isFinite(n)) return '0';
+    return hourFormatter.format(Math.round(n * 10) / 10);
+  }
+  function fmtPct(share){
+    if (!isFinite(share) || share <= 0) return '0%';
+    if (share >= 0.9995) return '100%';
+    return (share * 100).toFixed(1) + '%';
+  }
+  function multLabel(m){ return m === 2 ? '2.0×' : '1.5×'; }
+  function toggleLong(node, text, limit){
+    node.classList.toggle('is-long', text.length > (limit || 13));
+  }
+
+  /* ---------------- Calculation ---------------- */
+
+  function calc(s){
+    var hpw = s.hoursPerWeek;
+    var wpy = s.weeksPerYear;
+    var hoursPerDay = hpw / 5;
+    var paidHours = hpw * wpy;                // paid regular hours per year
+    var paidDays = wpy * 5;                   // working days per year (5-day week)
+    var daysOff = s.excludeLeave ? (s.vacationDays + s.holidays) : 0;
+    var workedDays = Math.max(0, paidDays - daysOff);
+    var workedHours = workedDays * hoursPerDay; // regular hours actually worked per year
+    var hourlyBasis = s.excludeLeave ? workedHours : paidHours;
+
+    var annual;
+    switch (s.anchor) {
+      case 'monthly':  annual = s.value * 12; break;
+      case 'biweekly': annual = s.value * wpy / 2; break;
+      case 'weekly':   annual = s.value * wpy; break;
+      case 'daily':    annual = s.value * paidDays; break;
+      case 'hourly':   annual = s.value * hourlyBasis; break;
+      default:         annual = s.value;
+    }
+
+    var base = {
+      annual: annual,
+      monthly: annual / 12,
+      weekly: wpy > 0 ? annual / wpy : 0,
+      biweekly: wpy > 0 ? (annual / wpy) * 2 : 0,
+      daily: paidDays > 0 ? annual / paidDays : 0,
+      hourly: hourlyBasis > 0 ? annual / hourlyBasis : 0
+    };
+
+    var regularHourly = paidHours > 0 ? annual / paidHours : 0;   // used for overtime
+    var effectiveHourly = workedHours > 0 ? annual / workedHours : 0;
+
+    // Overtime — always paid on the regular hourly rate.
+    var otRate = regularHourly * s.otMult;
+    var otWeekly = s.otHours * otRate;
+    var otMonthly = otWeekly * wpy / 12;
+    var otBiweekly = otWeekly * 2;
+    var otAnnual = otWeekly * wpy;
+    var otHoursYear = s.otHours * wpy;
+
+    var total = {
+      annual: annual + otAnnual,
+      monthly: base.monthly + otMonthly,
+      biweekly: base.biweekly + otBiweekly,
+      weekly: base.weekly + otWeekly,
+      daily: base.daily + (wpy > 0 ? otWeekly / 5 : 0)
+    };
+
+    var totalHoursWorked = workedHours + otHoursYear;
+    var allInHourly = totalHoursWorked > 0 ? total.annual / totalHoursWorked : 0;
+
+    var baseShare = total.annual > 0 ? annual / total.annual : 0;
+    var otShare = total.annual > 0 ? otAnnual / total.annual : 0;
+
+    return {
+      hpw: hpw, wpy: wpy, hoursPerDay: hoursPerDay,
+      paidHours: paidHours, paidDays: paidDays,
+      daysOff: daysOff, workedDays: workedDays, workedHours: workedHours,
+      base: base, annual: annual, regularHourly: regularHourly, effectiveHourly: effectiveHourly,
+      otRate: otRate, otWeekly: otWeekly, otMonthly: otMonthly, otBiweekly: otBiweekly, otAnnual: otAnnual,
+      otHoursYear: otHoursYear, total: total, totalHoursWorked: totalHoursWorked,
+      allInHourly: allInHourly, baseShare: baseShare, otShare: otShare
+    };
+  }
+
+  /* ---------------- State ---------------- */
+
+  var state = loadState();
+  var skipField = null; // field currently being typed in (never overwritten mid-edit)
+
+  function loadState(){
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) return sanitize(JSON.parse(raw));
+    } catch (e) {}
+    return sanitize(DEFAULTS);
+  }
+  function saveState(){
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------------- Render ---------------- */
+
+  function renderPayFields(c){
+    var cur = state.currency;
+    FIELDS.forEach(function(f){
+      var wrap = document.querySelector('.pay-field[data-field="' + f + '"]');
+      wrap.classList.toggle('is-anchor', state.anchor === f);
+      var input = fieldInputs[f];
+      if (f !== skipField) {
+        input.value = fmtInput(c.base[f], cur);
+      }
+    });
+    el.unitHourly.textContent = state.excludeLeave ? '/hr worked' : '/hr';
+  }
+
+  function updatePresetsActive(){
+    var list = PRESETS[state.currency] || [];
+    Array.prototype.forEach.call(el.presets.children, function(btn, i){
+      var p = list[i];
+      if (!p) return;
+      var tol = p.amount < 1000 ? 0.005 : 0.5;
+      var active = state.anchor === p.kind && Math.abs(state.value - p.amount) < tol;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var ic = btn.querySelector('.preset-ic');
+      if (ic) ic.innerHTML = active ? ICON_CHECK : (p.kind === 'hourly' ? ICON_CLOCK : ICON_COINS);
+    });
+  }
+
+  function renderAll(){
+    var c = calc(state);
+    var cur = state.currency;
+
+    renderPayFields(c);
+    updatePresetsActive();
+
+    /* --- input hints --- */
+    el.payBasis.innerHTML = 'Starting point: <strong>' + FIELD_LABELS[state.anchor] + '</strong> (dotted box). ' + (
+      state.excludeLeave
+        ? 'Hourly = effective rate on ' + fmtH(c.workedHours) + ' hours actually worked (' + fmtH(c.paidHours) + ' paid − ' + fmtQty(c.daysOff) + ' days off).'
+        : 'Hourly uses ' + fmtH(c.paidHours) + ' paid hours per year (' + fmtQty(c.hpw) + ' h/wk × ' + fmtQty(c.wpy) + ' weeks).'
+    );
+
+    if (state.excludeLeave) {
+      if (c.workedDays > 0) {
+        el.scheduleNote.innerHTML = fmtQty(c.daysOff) + ' days off (' + fmtQty(state.vacationDays) + ' vacation + ' + fmtQty(state.holidays) + ' holidays) leaves <strong>' + fmtH(c.workedDays) + ' working days</strong> = <strong>' + fmtH(c.workedHours) + ' hours</strong> actually worked a year.';
+      } else {
+        el.scheduleNote.innerHTML = 'That leaves <strong>0 working days</strong> — reduce your vacation or holiday days.';
+      }
+    } else {
+      el.scheduleNote.innerHTML = 'Paid hours: <strong>' + fmtH(c.paidHours) + ' h</strong> a year (' + fmtQty(c.wpy) + ' weeks × 5 working days = ' + fmtH(c.paidDays) + ' working days).';
+    }
+
+    /* --- dashboard: total --- */
+    var totalText = fmtMoney(c.total.annual, cur);
+    el.totalAnnual.textContent = totalText;
+    toggleLong(el.totalAnnual, totalText, 13);
+    el.totalAnnualSub.innerHTML = 'Base ' + fmtMoney(c.annual, cur) + ' + overtime ' + fmtMoney(c.otAnnual, cur);
+    el.dashBadge.textContent = cur + ' · ' + (state.excludeLeave ? fmtH(c.workedHours) + ' h worked/yr' : fmtH(c.paidHours) + ' h/yr');
+
+    /* --- dashboard: stats --- */
+    var regText = fmtMoney(c.regularHourly, cur);
+    el.statRegular.textContent = regText;
+    toggleLong(el.statRegular, regText, 12);
+    el.statRegularNote.textContent = c.paidHours > 0 ? 'annual ÷ ' + fmtH(c.paidHours) + ' paid h' : 'no paid hours';
+
+    var effText = c.workedHours > 0 ? fmtMoney(c.effectiveHourly, cur) : '—';
+    el.statEffective.textContent = effText;
+    toggleLong(el.statEffective, effText, 12);
+    el.statEffectiveNote.textContent = c.workedHours > 0 ? 'annual ÷ ' + fmtH(c.workedHours) + ' h worked' : 'no worked hours';
+
+    var monText = fmtMoney(c.total.monthly, cur);
+    el.statMonthly.textContent = monText;
+    toggleLong(el.statMonthly, monText, 12);
+    el.statMonthlyNote.textContent = 'incl. ' + fmtMoney(c.otMonthly, cur) + ' overtime';
+
+    var wkText = fmtMoney(c.total.weekly, cur);
+    el.statWeekly.textContent = wkText;
+    toggleLong(el.statWeekly, wkText, 12);
+    el.statWeeklyNote.textContent = 'incl. ' + fmtMoney(c.otWeekly, cur) + ' overtime';
+
+    /* --- dashboard: overtime --- */
+    var hasOt = state.otHours > 0;
+    el.otPill.textContent = hasOt ? fmtQty(state.otHours) + ' h/wk · ' + multLabel(state.otMult) : 'No overtime';
+    el.otPill.classList.toggle('is-off', !hasOt);
+    if (c.regularHourly > 0) {
+      el.otRate.innerHTML = 'Regular ' + fmtMoney(c.regularHourly, cur) + ' × ' + (state.otMult === 2 ? '2.0' : '1.5') + ' = <strong>' + fmtMoney(c.otRate, cur) + '/hr</strong>';
+    } else {
+      el.otRate.textContent = 'Enter a salary above to see the overtime rate.';
+    }
+    el.otAmounts.hidden = !hasOt;
+    el.otEmpty.hidden = hasOt;
+    var otWText = fmtMoney(c.otWeekly, cur), otMText = fmtMoney(c.otMonthly, cur), otYText = fmtMoney(c.otAnnual, cur);
+    el.otWeekly.textContent = otWText;
+    el.otMonthly.textContent = otMText;
+    el.otAnnual.textContent = otYText;
+    toggleLong(el.otWeekly, otWText, 9);
+    toggleLong(el.otMonthly, otMText, 9);
+    toggleLong(el.otAnnual, otYText, 9);
+
+    /* --- dashboard: chart --- */
+    var TRAVEL = 480;
+    var baseW = c.total.annual > 0 ? TRAVEL * c.baseShare : 0;
+    var otW = c.total.annual > 0 ? TRAVEL * c.otShare : 0;
+    el.barBase.setAttribute('width', baseW.toFixed(2));
+    el.barOt.setAttribute('x', baseW.toFixed(2));
+    el.barOt.setAttribute('width', otW.toFixed(2));
+
+    el.legendBasePct.textContent = fmtPct(c.baseShare);
+    el.legendBaseAmt.textContent = fmtMoney(c.annual, cur);
+    el.legendOtPct.textContent = fmtPct(c.otShare);
+    el.legendOtAmt.textContent = fmtMoney(c.otAnnual, cur);
+    el.shareBar.setAttribute('aria-label',
+      'Base pay ' + fmtPct(c.baseShare) + ' (' + fmtMoney(c.annual, cur) + '), overtime ' + fmtPct(c.otShare) + ' (' + fmtMoney(c.otAnnual, cur) + ') of total annual pay');
+
+    /* --- dashboard: hours --- */
+    el.hoursTotal.textContent = fmtH(c.totalHoursWorked) + ' h';
+    el.hoursDetail.textContent = (state.excludeLeave
+      ? fmtH(c.workedHours) + ' worked hours (' + fmtH(c.paidHours) + ' paid)'
+      : fmtH(c.paidHours) + ' regular hours') + ' + ' + fmtH(c.otHoursYear) + ' overtime hours';
+    el.allinHourly.innerHTML = 'All-in hourly (total pay ÷ total hours worked): <strong>' + (c.totalHoursWorked > 0 ? fmtMoney(c.allInHourly, cur) : '—') + '</strong>';
+  }
+
+  /* ---------------- Presets ---------------- */
+
+  function buildPresets(){
+    var list = PRESETS[state.currency] || [];
+    el.presets.innerHTML = '';
+    list.forEach(function(p){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<span class="preset-ic">' + (p.kind === 'hourly' ? ICON_CLOCK : ICON_COINS) + '</span><span>' + p.label + '</span>';
+      btn.addEventListener('click', function(){
+        state.anchor = p.kind;
+        state.value = p.amount;
+        saveState();
+        renderAll();
+      });
+      el.presets.appendChild(btn);
+    });
+  }
+
+  /* ---------------- Controls ---------------- */
+
+  function syncControls(){
+    var cur = state.currency;
+    $all('#currency-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-currency') === cur ? 'true' : 'false');
+    });
+    $all('[data-cur-symbol]').forEach(function(span){
+      span.textContent = CURRENCIES[cur].symbol;
+    });
+    el.hpw.value = fmtQty(state.hoursPerWeek);
+    el.wpy.value = fmtQty(state.weeksPerYear);
+    el.vacation.value = fmtQty(state.vacationDays);
+    el.holidays.value = fmtQty(state.holidays);
+    el.otHours.value = fmtQty(state.otHours);
+    el.exclude.checked = state.excludeLeave;
+    el.leaveGrid.hidden = !state.excludeLeave;
+    $all('#ot-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-mult')) === state.otMult ? 'true' : 'false');
+    });
+  }
+
+  function setCurrency(cur){
+    if (!Object.prototype.hasOwnProperty.call(CURRENCIES, cur) || cur === state.currency) return;
+    var old = state.currency;
+    var usd = state.value / RATES[old];
+    var nv = usd * RATES[cur];
+    state.value = roundTo(nv, CURRENCIES[cur].decimals);
+    state.currency = cur;
+    syncControls();
+    buildPresets();
+    saveState();
+    renderAll();
+  }
+
+  function bindSetting(input, key, isInt){
+    input.addEventListener('input', function(){
+      var v = parseNum(input.value);
+      if (!isFinite(v)) v = 0;
+      if (isInt) v = Math.round(v);
+      state[key] = clamp(v, LIMITS[key][0], LIMITS[key][1]);
+      saveState();
+      renderAll();
+    });
+    input.addEventListener('blur', function(){
+      input.value = fmtQty(state[key]);
+    });
+  }
+
+  // Currency
+  el.currencySeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-currency]') : null;
+    if (!btn) return;
+    setCurrency(btn.getAttribute('data-currency'));
+  });
+
+  // Pay fields (two-way conversion)
+  FIELDS.forEach(function(f){
+    var input = fieldInputs[f];
+    input.addEventListener('input', function(){
+      var v = parseNum(input.value);
+      if (!isFinite(v)) v = 0;
+      v = clamp(v, LIMITS.value[0], LIMITS.value[1]);
+      state.anchor = f;
+      state.value = roundTo(v, CURRENCIES[state.currency].decimals);
+      skipField = f;
+      saveState();
+      renderAll();
+    });
+    input.addEventListener('blur', function(){
+      skipField = null;
+      renderAll();
+    });
+    input.addEventListener('focus', function(){
+      try { input.select(); } catch (e) {}
+    });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+    });
+  });
+
+  // Work schedule
+  bindSetting(el.hpw, 'hoursPerWeek', false);
+  bindSetting(el.wpy, 'weeksPerYear', false);
+  bindSetting(el.vacation, 'vacationDays', true);
+  bindSetting(el.holidays, 'holidays', true);
+  bindSetting(el.otHours, 'otHours', false);
+
+  el.exclude.addEventListener('change', function(){
+    state.excludeLeave = el.exclude.checked;
+    el.leaveGrid.hidden = !state.excludeLeave;
+    saveState();
+    renderAll();
+  });
+
+  el.otSeg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button[data-mult]') : null;
+    if (!btn) return;
+    state.otMult = Number(btn.getAttribute('data-mult')) === 2 ? 2 : 1.5;
+    $all('#ot-seg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    saveState();
+    renderAll();
+  });
+
+  el.resetBtn.addEventListener('click', function(){
+    state = sanitize(DEFAULTS);
+    skipField = null;
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    syncControls();
+    buildPresets();
+    renderAll();
+  });
+
+  /* ---------------- Init ---------------- */
+
+  syncControls();
+  buildPresets();
+  renderAll();
+
+})();
+</script>
+</body>
+</html>
